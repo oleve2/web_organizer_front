@@ -1,0 +1,28 @@
+
+.nav_container {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    min-width: fit-content;
+    max-width: 200px;
+}
+
+
+.navbar_navitem {
+    margin: 5px 0px;
+}
+
+.nav_login_info {
+    margin: 30px 0px 10px 0px;
+}
+
+/* navigation ------------------------------------- */
+
+.logout_button {
+    border: 1px solid black;
+    border: 1px solid black;
+    width: fit-content;
+    padding: 6px;
+}
+
+

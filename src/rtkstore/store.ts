@@ -9,6 +9,7 @@ import authReducer from './authReducer';
 import upDownReducer from './upDownReducer';
 import tagCloudReducer from './tagCloudReducer';
 import calendarReducer from './calendarReducer';
+import kanbanReducer from './kanbanReducer';
 
 //
 export const store = configureStore({
@@ -20,9 +21,11 @@ export const store = configureStore({
     upDownReducer: upDownReducer,
     tagCloudReducer: tagCloudReducer,
     calendarReducer: calendarReducer,
+    kanbanReducer: kanbanReducer,
   }, 
-  devTools: process.env.REACT_APP_NODEENV !== 'production',
+  devTools: import.meta.env.VITE_NODEENV !== 'production',
 })
+
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

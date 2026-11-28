@@ -21,11 +21,13 @@ const CalendardMini:FC<CalendardMiniProps> = (props) => {
     <div>
       <h2>Calendar mini</h2>
 
-      { isNewActive && <CalendarItemPopupCard 
+      { 
+      isNewActive && <CalendarItemPopupCard 
         isCreateNew={true}
         header_text="New CalendarItem"
         doClose={() => { set_isNewActive(false) }}
-      /> }
+      /> 
+      }
 
       <div>
         { arrNumOfRows.map( (item, index) => {

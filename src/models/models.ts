@@ -163,3 +163,32 @@ export enum CalendarMode {
 }
 
 
+
+//  Kanban board  -------------------------------------------------
+
+export interface KB_Board_D {
+  id: string,
+  name: string,
+  is_active: boolean,
+  sections?: KB_BoardSection_D[],
+  is_collapsed: boolean,
+}
+
+export interface KB_BoardSection_D {
+  id: string,
+  name: string,
+  parent_board_id: number,
+  position: number,
+  cards: KB_Card_D[],
+}
+
+export interface KB_Card_D{
+  id: string,
+  text: string,
+  position: number,
+  board_id: string,
+  boardsection_id: string,
+}
+
+
+

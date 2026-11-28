@@ -25,19 +25,23 @@ const CalendarItemPopupCard:FC<CalendarItemPopupCardProps> = (props) => {
     if (props.isCreateNew) {
       // create
       let dIns: CalendarData = {
-        id:0, date: form_date, name: form_name, time_from: form_time_from, 
-        time_to: form_time_to, status: form_status
-      };
+        id:0, date: form_date, name: form_name, 
+        time_from: form_time_from, 
+        time_to: form_time_to, 
+        status: form_status
+      }
       dispatch( insertCelendarItem(dIns) );
     }
+
     if (!props.isCreateNew) {
       // update
       let dUpd: CalendarData = {
         id:calendarItem.id, date: form_date, name: form_name, time_from: 
         form_time_from, time_to: form_time_to, status: form_status
-      };
+      }
       dispatch( updateCelendarItem(dUpd) );
     }
+
     props.doClose();
     dispatch( fetchCalendarGrid({}) );    
   }
@@ -78,9 +82,11 @@ const CalendarItemPopupCard:FC<CalendarItemPopupCardProps> = (props) => {
       <br /><br />
       <br />
       
-      { (isEdit || props.isCreateNew)
+      { 
+      (isEdit || props.isCreateNew)
       ? <div>
           <div>id: #{calendarItem.id}</div>
+          {/*<div>{JSON.stringify(calendarItem)}</div>*/}
           <div>date:</div>
           <input type="date" value={form_date} onChange={(e) => { set_form_date(e.target.value) }}/>
           <br/><br/>
@@ -94,12 +100,16 @@ const CalendarItemPopupCard:FC<CalendarItemPopupCardProps> = (props) => {
           <br/><br/>
 
           <div>status</div>
-          <select name="calendtask_status" onChange={ (e) => { set_form_status(e.target.value) }}>
-            { CalTaskTypeArr.map( (item) => {
-              return (item === form_status) 
-                ? <option key={item} selected={true} value={item}>{item}</option> 
-                : <option key={item} value={item}>{item}</option> 
-            }) }
+          <select 
+            value={form_status} //{CalendTaskStatus.assigned} 
+            name="calendtask_status" 
+            onChange={ (e) => { set_form_status(e.target.value) }
+          }>
+            {
+            CalTaskTypeArr.map( (item) => {
+              return <option key={item} value={item}>{item}</option> 
+            }) 
+            }
           </select>
           <br/><br/>
 

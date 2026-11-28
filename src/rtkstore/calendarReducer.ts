@@ -19,7 +19,7 @@ interface CalendarState {
 }
 
 export const calDataEmpty: CalendarData = {
-  id: 0, date: '', name: '', time_from: '', time_to: '', status: '',
+  id: 0, date: '', name: '', time_from: '10:00', time_to: '11:00', status: '',
 }
 
 const makeToday = (): string => {
@@ -87,7 +87,7 @@ export const fetchCalendarGrid = createAsyncThunk(
   'calendar/fetchCalendarGrid',
   async (obj: Object, thunkAPI) => {
     const appState = thunkAPI.getState() as RootState;
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/calendar_grid_by_month', {
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/calendar_grid_by_month', {
       method: 'POST',
       body: JSON.stringify({year_month: appState.calendarReducer.YearMonth})
     });
@@ -100,7 +100,7 @@ export const fetchCalendarGrid = createAsyncThunk(
 //export const fetchCelendarItemList = createAsyncThunk('calendar/fetchCelendarItemList', async (obj: Object, thunkAPI) => {})
 /**/
 export const fetchCelendarItemList = async () => {
-  let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/calendar_items_nofiltered');
+  let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/calendar_items_nofiltered');
   let data: CalendarData[] = await resp.json();
   return data;
 }
@@ -109,7 +109,7 @@ export const fetchCelendarItemList = async () => {
 export const insertCelendarItem = createAsyncThunk(
   'calendar/insertCelendarItem',
   async(obj: CalendarData, thunkAPI) => {
-    await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/calendar_insertOne', {
+    await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/calendar_insertOne', {
       method: 'POST',
       body: JSON.stringify(obj)
     });
@@ -119,7 +119,7 @@ export const insertCelendarItem = createAsyncThunk(
 export const updateCelendarItem = createAsyncThunk(
   'calendar/updateCelendarItem',
   async(obj: CalendarData, thunkAPI) => {
-    await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/calendar_updateOne', {
+    await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/calendar_updateOne', {
       method: 'POST',
       body: JSON.stringify(obj)
     });
@@ -129,7 +129,7 @@ export const updateCelendarItem = createAsyncThunk(
 export const deleteCelendarItem = createAsyncThunk(
   'calendar/deleteCelendarItem',
   async(obj: Number, thunkAPI) => {
-    await fetch(process.env.REACT_APP_BASE_URL + `/api/v1/calendar_deleteOne/${obj}`, {
+    await fetch(import.meta.env.VITE_BASE_URL + `/api/v1/calendar_deleteOne/${obj}`, {
       method: 'POST',
       body: JSON.stringify(obj)
     });

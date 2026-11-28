@@ -104,7 +104,7 @@ const DLItem:FC<DLItemProps> = (props) => {
     <div className="dlitem">
       {/* DL Item */}
       <div className="dlitem">
-        <a href={process.env.REACT_APP_BASE_URL +  props.serve_url + '/' + props.item.file_name}>
+        <a href={import.meta.env.VITE_BASE_URL +  props.serve_url + '/' + props.item.file_name}>
           {(props.item.file_isdir ? ' [DIR] ' : '' ) + props.item.file_name} 
         </a>    
         
@@ -116,17 +116,17 @@ const DLItem:FC<DLItemProps> = (props) => {
         {(props.item.file_isdir) ? <img className='dlitem_shell' src={imgFolder} alt=""/> : ''}
 
         { (findExtension(props.item) === 'image')  
-          ? <img className='dlitem_shell' src={process.env.REACT_APP_BASE_URL +  props.serve_url + '/' + props.item.file_name} alt=""/> 
+          ? <img className='dlitem_shell' src={import.meta.env.VITE_BASE_URL +  props.serve_url + '/' + props.item.file_name} alt=""/> 
           : ''
         }
 
         { (findExtension(props.item) === 'video')  
-          ? <video className='dlitem_video' src={process.env.REACT_APP_BASE_URL +  props.serve_url + '/' + props.item.file_name} controls/> 
+          ? <video className='dlitem_video' src={import.meta.env.VITE_BASE_URL +  props.serve_url + '/' + props.item.file_name} controls/> 
           : ''
         }
 
         { (findExtension(props.item) === 'audio')  
-          ? <audio className='dlitem_video' src={process.env.REACT_APP_BASE_URL +  props.serve_url + '/' + props.item.file_name} controls/> 
+          ? <audio className='dlitem_video' src={import.meta.env.VITE_BASE_URL +  props.serve_url + '/' + props.item.file_name} controls/> 
           : ''
         }
 

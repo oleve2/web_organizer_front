@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 // components
 import ModBarChart from '@/components/activities/ModBarChart';
 import Navigation from '@/components/layout/Navigation';
+import BaseLayout from '@/components/layout/BaseLayout';
 
 // https://codepen.io/Abraxas666/pen/vYKoRvy
 import { Chart } from 'react-chartjs-2';
@@ -67,9 +68,9 @@ const PageActivitiesAnalytics:FC<PageActivitiesAnalyticsProps> = (props) => {
   // --------------------------------------
   return (
     <>
-      <Navigation/>
-      <hr/>       
-      
+      <BaseLayout>
+
+      <div>
       <h2>Controls</h2>
       <button type="button" onClick={RefreshData}>Refresh </button> <br/>
       <br />
@@ -138,7 +139,9 @@ const PageActivitiesAnalytics:FC<PageActivitiesAnalyticsProps> = (props) => {
           : <></> 
         }
       </div>
-       
+    </div>
+
+    </BaseLayout>
     </>
   )
 }

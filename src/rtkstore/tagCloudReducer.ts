@@ -37,7 +37,7 @@ export default tagCloudReducer.reducer;
 export const fetchTCTags = createAsyncThunk(
   'tagcloud/fetchTCTags',
   async (obj: Object, thunkAPI) => {
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/tags_all');
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/tags_all');
     let data: TCTagModel[] = await resp.json();
     //console.log('tags data=', data);
     thunkAPI.dispatch(actionsTagCloudRed.setTags(data));
@@ -47,7 +47,7 @@ export const fetchTCTags = createAsyncThunk(
 export const insertOneTCTag = createAsyncThunk(
   'tagcloud/insertOneTCTag',
   async (obj: TCTagModel, thunkAPI) => {
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/tags_insertOne', {
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/tags_insertOne', {
       method: 'POST',
       body: JSON.stringify(obj)
     });
@@ -59,7 +59,7 @@ export const insertOneTCTag = createAsyncThunk(
 export const updateOneTCTag = createAsyncThunk(
   'tagcloud/updateOneTCTag',
   async (obj: TCTagModel, thunkAPI) => {
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/tags_updateOne', {
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/tags_updateOne', {
       method: 'POST',
       body: JSON.stringify(obj)
     });
@@ -71,7 +71,7 @@ export const updateOneTCTag = createAsyncThunk(
 export const deleteOneTCTag = createAsyncThunk(
   'tagcloud/deleteOneTCTag',
   async (obj: Number, thunkAPI) => {
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + `/api/v1/tags_deleteOne/${obj}`, {
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + `/api/v1/tags_deleteOne/${obj}`, {
       method: 'POST',
       body: JSON.stringify(obj)
     });

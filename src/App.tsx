@@ -43,7 +43,7 @@ const PageCalendar = lazy(() => import('@/pages/PageCalendar'));
 const PageTaskPlanner = lazy(() => import('@/pages/PageTaskPlanner'));
 const PageTests = lazy(() => import('@/pages/PageTests'));
 const PagePingPong = lazy(() => import('@/pages/PagePingPong'));
-
+const PageKanbanBoard = lazy( () => import('@/pages/PageKanbanBoard'));
 
 
 const App:FC = () => {
@@ -78,7 +78,7 @@ const App:FC = () => {
 
   //
   const validateLogPass = async (login: string, pass: string) => {
-    if (login === process.env.REACT_APP_LOGIN && pass === process.env.REACT_APP_PASSWORD) {
+    if (login === import.meta.env.VITE_LOGIN && pass === import.meta.env.VITE_PASSWORD) {
       let token = login+'_authenticated';
       dispatch(setLoginToken({login: login, token:token}));  // to store and ls
     } else {
@@ -96,6 +96,7 @@ const App:FC = () => {
     </>
     : <>
     <div className='wrapper'>
+
       <BrowserRouter>
       <Suspense fallback={<div>Loading...</div>}>
         <Routes>
@@ -112,10 +113,11 @@ const App:FC = () => {
           <Route path='/task_planner' element={<PageTaskPlanner/>}></Route>
           <Route path='/ping_pong_game' element={<PagePingPong/>}></Route>
           <Route path='/tests' element={<PageTests />}></Route>
+          <Route path='/kanban_board' element={<PageKanbanBoard />}></Route>
         </Routes>
       </Suspense>
-
       </BrowserRouter>
+      
     </div>    
     </>
     }

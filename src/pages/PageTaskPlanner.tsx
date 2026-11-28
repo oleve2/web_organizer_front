@@ -2,8 +2,8 @@ import { FC, useState } from "react";
 
 
 // components
-import Navigation from "../components/layout/Navigation";
-import TPTanel from "../components/taskplanner/TPPanel";
+import BaseLayout from '@/components/layout/BaseLayout';
+import TPTanel from "@/components/taskplanner/TPPanel";
 
 interface PageTaskPlannerProps {}
 
@@ -12,10 +12,12 @@ const PageTaskPlanner:FC<PageTaskPlannerProps> = (props) => {
 
   return (
     <>
-    <Navigation />
-    <hr />
-      
-    <TPTanel />
+    <BaseLayout>
+
+    <div>
+      <TPTanel />
+    </div>  
+    </BaseLayout>
     </>
   )
 }

@@ -13,9 +13,9 @@ import { AppDispatch } from '@/rtkstore/store';
 import { DragSourceMonitor, useDrop } from 'react-dnd'
 
 // components
-import Navigation from "@/components/layout/Navigation";
 import TagCloud from "@/components/tagcloud/TagCloud";
 import TagSingle from "@/components/tagcloud/TagSingle";
+import BaseLayout from '@/components/layout/BaseLayout';
 
 // models
 import { ItemModel, TCTagModel } from "@/models/models";
@@ -55,7 +55,7 @@ const BaseCardSingle:FC<BaseCardSingleProps> = (props) => {
 
   // fetch card data
   const fetchCardDataById = async (id: string) => {
-    let resp = await fetch(process.env.REACT_APP_BASE_URL+`/api/v1/post/${id}`, {method: 'GET'});
+    let resp = await fetch(import.meta.env.VITE_BASE_URL+`/api/v1/post/${id}`, {method: 'GET'});
     let data: ItemModel = await resp.json();
     
     // парсим "tags_list" -> "tags_list_json"
@@ -95,7 +95,7 @@ const BaseCardSingle:FC<BaseCardSingleProps> = (props) => {
       text: frmText,
       tags_list: JSON.stringify(frmTagList),
     }
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/postUpdate', {
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/postUpdate', {
       method: 'POST',
       body: JSON.stringify(dataObj),
     })
@@ -109,7 +109,7 @@ const BaseCardSingle:FC<BaseCardSingleProps> = (props) => {
 
   // 
   const handleDelete = async () => {
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + `/api/v1/postDelete/${card.id}`, {
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + `/api/v1/postDelete/${card.id}`, {
       method: 'POST'
     })
     if (!resp.ok) {
@@ -184,9 +184,9 @@ const BaseCardSingle:FC<BaseCardSingleProps> = (props) => {
   // 
   return (
     <>
-    <Navigation/>
-    <hr/> 
-    
+    <BaseLayout>
+
+    <div>
     <button className="button-control button-edit" onClick={() => {setIsEdit(!isEdit)}}>Edit ({JSON.stringify(isEdit)})</button>
 
     {/*
@@ -286,7 +286,8 @@ const BaseCardSingle:FC<BaseCardSingleProps> = (props) => {
     </div>
     }
 
-    {/* */}
+    </div>
+    </BaseLayout>
     </>
   )
 }

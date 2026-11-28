@@ -144,7 +144,7 @@ export default baseReducer.reducer;
 export const fetchBaseItems = createAsyncThunk(
   'data/fetchBaseItems',
   async (obj: Object, thunkAPI) => {
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/allPosts');
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/allPosts');
     let data: ItemModel[] = await resp.json();
 
     let dataWithlink_B1 = AddLink(data, '/base/');  

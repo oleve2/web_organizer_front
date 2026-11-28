@@ -80,7 +80,7 @@ export default upDownReducer.reducer;
 export const fetchFilesInfo = createAsyncThunk(
   'data/filesInfo',
   async (obj: Object, thunkAPI) => {
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/files_list')
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/files_list')
     let data: FilesInfoModel = await resp.json();
     thunkAPI.dispatch( actionsUpDownRed.setFilesInfo(data) );
     thunkAPI.dispatch( filterPageFilesArray({}) );
@@ -141,7 +141,7 @@ export const filesUpload = createAsyncThunk(
     //formData.append("val2", 222);
     //console.log('formData=', formData);
 
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/form_upload', {
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/form_upload', {
       method: 'POST',      
       body: formData,
     })
@@ -155,7 +155,7 @@ export const filesUpload = createAsyncThunk(
 export const FileDoUpdateName = createAsyncThunk(
   'data/fileDoUpdateName',
   async (obj: FileUpdateDeleteRequest, thunkAPI) => {
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/files_updateItem', {
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/files_updateItem', {
       method: 'POST',
       body: JSON.stringify(obj),
     })
@@ -171,7 +171,7 @@ export const FileDoUpdateName = createAsyncThunk(
 export const FileDoDelete = createAsyncThunk(
   'data/fileDoDelete',
   async (obj: FileUpdateDeleteRequest, thunkAPI) => {
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/files_deleteItem', {
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/files_deleteItem', {
       method: 'POST',
       body: JSON.stringify(obj)
     })

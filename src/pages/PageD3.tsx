@@ -5,8 +5,9 @@ import Navigation from '@/components/layout/Navigation';
 import D3BarChart from '@/components/galeryD3/d3BarChart';
 import D3BarChartZoomable from '@/components/galeryD3/d3BarChartZoomable';
 import D3LineChart from '@/components/galeryD3/d3LineChart';
+import BaseLayout from '@/components/layout/BaseLayout';
 
-import { LGDTp } from '@/models/modelsd3';
+//import { LGDTp } from '@/models/modelsd3';
 
 interface PageD3Props {}
 
@@ -41,9 +42,9 @@ const PageD3:FC<PageD3Props> = (props) => {
 
   return (
     <>
-    <Navigation />
-    <hr />
+    <BaseLayout>
 
+    <div>
     <h2>Some D3 shit coming up ...</h2>
 
     <div style={{border:"1px solid blue", margin:"20px 0px"}}>
@@ -63,7 +64,8 @@ const PageD3:FC<PageD3Props> = (props) => {
         data={lineGraphData}
       />
     </div>
-
+    </div>
+    </BaseLayout>
     </>
   )
 }

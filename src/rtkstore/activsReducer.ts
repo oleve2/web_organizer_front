@@ -115,7 +115,7 @@ export const fetchActivLogs = createAsyncThunk(
   'activs/fetchActivLogs',
   async (obj: Object, thunkAPI) => {
     // получили из activ_logs
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/activ_logs', {method: 'GET'});
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/activ_logs', {method: 'GET'});
     let dataJson: ActivityLogModel[] = await resp.json();
     thunkAPI.dispatch(actionsActivsRed.setActivLogs(dataJson));    
 
@@ -123,7 +123,7 @@ export const fetchActivLogs = createAsyncThunk(
     let activsActive: PartModel[] = CalcPartsWithCnts<ActivityLogModel>(dataJson , 'activ_name');
     
     // получили базу из activ_names
-    let respNames = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/activ_names', {method: 'GET'});
+    let respNames = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/activ_names', {method: 'GET'});
     let dataNJson: ActivityModel[] = await respNames.json();
     
     // добавить недостающие ключи в r1
@@ -149,7 +149,7 @@ export const fetchActivLogs = createAsyncThunk(
 export const fetchSaveNewActiv = createAsyncThunk(
   'activs/fetchSaveNewActiv',
   async (obj: ActivityLogModel, thunkAPI) => {
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/activ_logs_new', {
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/activ_logs_new', {
       method:'POST', 
       body: JSON.stringify(obj)
     });
@@ -162,7 +162,7 @@ export const fetchSaveNewActiv = createAsyncThunk(
 export const fetchSaveNewActivName = createAsyncThunk(
   'activs/fetchSaveNewActivName',
   async (obj: ActivityModel, thunkAPI) => {
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/activ_names_new', {
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/activ_names_new', {
       method:'POST', 
       body: JSON.stringify(obj)
     });    
@@ -175,7 +175,7 @@ export const fetchSaveNewActivName = createAsyncThunk(
 export const fetchDeleteActivLogById = createAsyncThunk(
   'activs/fetchDeleteActivLogById',
   async (id: number, thunkAPI) => {
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + `/api/v1/activ_logs_del/${id}`, {method: 'POST'})
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + `/api/v1/activ_logs_del/${id}`, {method: 'POST'})
     await resp.json()
     thunkAPI.dispatch(fetchActivLogs({}));
   }
@@ -185,7 +185,7 @@ export const fetchDeleteActivLogById = createAsyncThunk(
 export const fetchUpdateActivLogById = createAsyncThunk(
   'activs/fetchUpdateActivLogById',
   async (obj: ActivityLogModel, thunkAPI) => {
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/activ_logs_upd', {
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/activ_logs_upd', {
       method:'POST', 
       body: JSON.stringify(obj)
     });
