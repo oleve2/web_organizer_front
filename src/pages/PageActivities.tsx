@@ -3,14 +3,13 @@ import { useSelector, useDispatch } from 'react-redux';
 import { Link } from "react-router-dom"
 
 // components
-import Navigation from '@/components/layout/Navigation';
-//import ULPartsList from '../components/layout/ULPartsList';
 import ModTable from '@/components/activities/ModTable';
 import FormNewActivName from '@/components/activities/FormNewActivName';
 import FormNewActivLog from '@/components/activities/FormNewActivLog';
 import FormEditActivLog from '@/components/activities/FormEditActivLog';
 import AttrSelFilt from '@/components/UI/AttrSelFilt';
 import Paginator from '@/components/UI/Paginator';
+import BaseLayout from '@/components/layout/BaseLayout';
 
 // models
 import { ActivityLogModel, ActivityModel } from '@/models/models';
@@ -141,9 +140,9 @@ const PageActivities:FC = (props) => {
   // -------------------------------------------
   return (
     <>
-      <Navigation/>
-      <hr/>
-      
+      <BaseLayout>
+
+      <div>
       <div>
         <h3>Направления</h3> 
         {/*<button type="button" onClick={doFilterActivs}>Filter ActivNames</button>*/}
@@ -221,11 +220,9 @@ const PageActivities:FC = (props) => {
         </>
         : <></>
       }
+    </div>
 
-
-
-      <hr/>
-
+    </BaseLayout>
     </>
   )
 }

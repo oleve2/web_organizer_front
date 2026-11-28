@@ -9,7 +9,7 @@ import { actionsUpDownRed } from "@/rtkstore/upDownReducer";
 import { filterPageFilesArray } from "@/rtkstore/upDownReducer";
 
 // components
-import Navigation from "@/components/layout/Navigation"
+import BaseLayout from '@/components/layout/BaseLayout';
 import DLItem from "@/components/updownload/DLItem";
 import Paginator from "@/components/UI/Paginator";
 
@@ -87,8 +87,7 @@ const PageUpDownload:FC = (props) => {
 
   return (
     <>
-    <Navigation/>
-    <hr />
+    <BaseLayout>
 
     <div>
       <h3>Page Upload/Download</h3>
@@ -166,6 +165,7 @@ const PageUpDownload:FC = (props) => {
         </div>
       }
     </div>
+    </BaseLayout>
     </>
   )
 }

@@ -7,25 +7,26 @@ import CalendarItemPopupCard from "./CalendarItemPopupCard";
 
 // store 
 import { AppDispatch, RootState } from "@/rtkstore/store";
-import { actionsCalendRed, calDataEmpty } from "@/rtkstore/calendarReducer";
+import { actionsCalendRed } from "@/rtkstore/calendarReducer";
 import { fetchCalendarGrid } from "@/rtkstore/calendarReducer"; 
 
 
 // models
-import { RowPlacement, CalendarItemR } from "@/models/models";
+import { RowPlacement, CalendarItemR, CalendarMode } from "@/models/models";
 
 
 interface CalendardFullProps {
   currDate: string,
   num_of_rows: number,
   grid: CalendarItemR[][],
+  calendMode:  CalendarMode,
+  doCloseEditCI: () => void,
 }
+
+
 
 const CalendardFull:FC<CalendardFullProps> = (props) => {
   const dispatch = useDispatch<AppDispatch>();
-
-  const arrNumOfRows = Array.from(Array(props.num_of_rows).keys());
-  const [isReg, set_isReg] = useState<boolean>(false)
 
   // store
   const {
@@ -37,10 +38,12 @@ const CalendardFull:FC<CalendardFullProps> = (props) => {
   }))
 
 
-  const doCloseEditCI = () => {
-    dispatch(actionsCalendRed.set_calendarItem(calDataEmpty));
-    dispatch(actionsCalendRed.set_isCalendarFormActive(false));
-  }
+  const arrNumOfRows = Array.from(Array(props.num_of_rows).keys());
+  //const [isReg, set_isReg] = useState<boolean>(false)
+
+
+
+
 
   const doClickFetchButton = () => {
     dispatch( fetchCalendarGrid({}) );
@@ -64,11 +67,15 @@ const CalendardFull:FC<CalendardFullProps> = (props) => {
     <div>
       <h2>Calendar full</h2>
 
-      { isCalendarFormActive && <CalendarItemPopupCard 
+      {/* форма календар. ивента */}
+      { 
+      isCalendarFormActive && (props.calendMode === CalendarMode.calendar) 
+      &&  <CalendarItemPopupCard 
         isCreateNew={false}
         header_text="Update CalendarItem"
-        doClose={doCloseEditCI}
-      /> }
+        doClose={props.doCloseEditCI}
+      /> 
+      }
 
       <div style={{display:"flex"}}>
         <div>year_month:</div> 

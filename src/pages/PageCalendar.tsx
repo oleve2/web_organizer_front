@@ -4,13 +4,13 @@ import { useDispatch, useSelector } from "react-redux";
 
 // store
 import { AppDispatch, RootState  } from "@/rtkstore/store";
-import { actionsCalendRed } from "@/rtkstore/calendarReducer";
+import { actionsCalendRed, calDataEmpty } from "@/rtkstore/calendarReducer";
 
 // components
-import Navigation from "@/components/layout/Navigation";
 import CalendardMini from "@/components/calendar/CalendarMini";
 import CalendardFull from "@/components/calendar/CalendarFull";
 import CalendarItemsTable from "@/components/calendar/CalendarItemsTable";
+import BaseLayout from '@/components/layout/BaseLayout';
 
 // models
 import { CalendarMode } from "@/models/models";
@@ -55,52 +55,69 @@ const PageCalendar:FC<PageCalendarProps> = (props) => {
     set_num_of_rows(grid.length);
   },[grid])
 
+  // функции для закрытия модалки с событием (передается внутрь)
+  const doCloseEditCI = () => {
+    dispatch(actionsCalendRed.set_calendarItem(calDataEmpty));
+    dispatch(actionsCalendRed.set_isCalendarFormActive(false));
+  }
+
+
 
   return (
     <>
-    <Navigation />
-    <hr />
+    <BaseLayout>
 
-    <h2>This is PageCalendar</h2>
-    
-    <div className={spc.calendar_container}>
-      <div className={spc.calendar_Div}>
-        <CalendardMini 
-          currDate={today}
-          num_of_rows={num_of_rows}
-          grid={grid}
-        />
-      </div>
-
-      <div className={spc.calendar_Div}>
-        <div className={spc.modeToggler}>
-          { calendModeOptions.map( (item) => {
-            return <div key={item} 
-              className={(item === calendMode) ? spc.modeToggler__item + " " + spc.modeToggler__itemActive : spc.modeToggler__item} 
-              onClick={() => { doSelectCakendMode(item) }}
-              >{item}</div>
-          }) }
-        </div>
-        
-        { calendMode === CalendarMode.calendar && 
-          <CalendardFull 
+    <div>
+      <h2>This is PageCalendar</h2>
+      
+      <div className={spc.calendar_container}>
+        <div className={spc.calendar_Div}>
+          <CalendardMini 
             currDate={today}
             num_of_rows={num_of_rows}
             grid={grid}
           />
-        }
+        </div>
 
-        { calendMode === CalendarMode.list &&
-          <CalendarItemsTable 
-            calendarListSearchString={calendSearchString}
-            funcChangeCSSValue={doSetcalendSearchString}
-          />
-        }
+        <div className={spc.calendar_Div}>
+          <div className={spc.modeToggler}>
+            { 
+            calendModeOptions.map( (item) => {
+              return <div key={item} 
+                className={(item === calendMode) ? spc.modeToggler__item + " " + spc.modeToggler__itemActive : spc.modeToggler__item} 
+                onClick={() => { doSelectCakendMode(item) }}
+                >{item}</div>
+            }) 
+            }
+          </div>
+          
+          { 
+          calendMode === CalendarMode.calendar && 
+            <CalendardFull 
+              currDate={today}
+              num_of_rows={num_of_rows}
+              grid={grid}
+              calendMode={calendMode}
+              doCloseEditCI={doCloseEditCI}
 
-      </div>
-    </div>    
-     
+            />
+          }
 
+          { 
+          calendMode === CalendarMode.list &&
+            <CalendarItemsTable 
+              calendarListSearchString={calendSearchString}
+              funcChangeCSSValue={doSetcalendSearchString}
+              calendMode={calendMode}
+              doCloseEditCI={doCloseEditCI}
+            />
+          }
+
+        </div>
+      </div>    
+    </div> 
+    
+    </BaseLayout>
     </>
   )
 }

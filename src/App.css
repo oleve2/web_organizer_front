@@ -8,22 +8,8 @@
 }
 
 /* home page ------------------------------------- */
-.home-wrapper {
-  display: flex;
-  flex-direction: column;
-}
-.text_centered {
-  margin-left: auto;
-  margin-right: auto;
-  font-size: 30px;
-  font-weight: bold;
-}
 
-@media (max-width: 650px) {
-  .home-img {
-    width: 100%;
-  }
-}
+
 
 /* base ------------------------------------- */
 .base-card-list {
@@ -33,14 +19,11 @@
   padding: 0;
 }
 
-.base-card {
-  border: 1px solid black;
-  width: 300px;
-  margin: 10px;
-  padding: 5px;
+.base-card-single__textarea {
+  width: 80%;
+  height: 400px;
+  font-size: 14px;
 }
-
-
 
 .base-partsArr-list {
   display: flex;
@@ -80,37 +63,7 @@
   font-weight: bold;
 }
 
-/* navigation ------------------------------------- */
-.nav-ul {
-  display: flex;
-  list-style: none;
-  padding: 0;
-}
-.nav-li {
-  margin-right: 10px;
-  border: 1px solid black;
-  margin: 5px 10px;
-  padding: 5px;
-  text-decoration: none;
-}
-.nav-lnk {
-  text-decoration: none;
-}
 
-.nav-logins {
-  display: flex;
-  list-style: none;
-  padding: 0;
-  margin-left: auto;
-}
-
-.nav-login-info {
-  margin-right: 10px;
-  /*border: 1px solid black;*/
-  margin: 5px 10px;
-  padding: 5px;
-  text-decoration: none;
-}
 
 
 /* wild shit ------------------------------------- */

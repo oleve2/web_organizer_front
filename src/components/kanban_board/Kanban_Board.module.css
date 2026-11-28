@@ -1,0 +1,13 @@
+
+.boardframe {
+    border: 1px solid black;
+    margin: 10px;
+    padding: 5px;
+}
+
+.boardsections_wrapper {
+    display: flex;
+    flex-direction: row;
+}
+
+

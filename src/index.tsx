@@ -1,6 +1,4 @@
 import React from 'react';
-//import ReactDOM from 'react-dom';
-//import * as ReactDOMClient from 'react-dom/client';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
@@ -15,7 +13,9 @@ const root = ReactDOM.createRoot(
 /* https://stackoverflow.com/questions/48846289/why-is-my-react-component-is-rendering-twice */
 /*<React.StrictMode></React.StrictMode>*/
 root.render(
-  <Provider store={store}>
-    <App />
-  </Provider>
+  <React.StrictMode>
+    <Provider store={store}>
+      <App />
+    </Provider>
+  </React.StrictMode>
 );

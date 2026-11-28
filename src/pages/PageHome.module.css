@@ -1,0 +1,15 @@
+
+.home_div {
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.text_centered {
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 30px;
+  font-weight: bold;    
+}
+

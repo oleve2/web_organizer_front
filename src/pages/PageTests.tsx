@@ -2,9 +2,8 @@ import React, { FC, useRef } from "react";
 import Draggable from "react-draggable";
 
 // components
-import Navigation from "../components/layout/Navigation";
-import TestCard from "../components/test_components/TestCard";
-
+import TestCard from "@/components/test_components/TestCard";
+import BaseLayout from '@/components/layout/BaseLayout';
 
 const PageTests:FC = (props) => {
   const params = [
@@ -15,19 +14,22 @@ const PageTests:FC = (props) => {
 
 
   return ( <>
-    <Navigation />
-    <hr />  
-    <div>PageTests</div>
+    <BaseLayout>
 
-    <div style={{border:"1px solid blue", position:'relative'}}>
-      { params.map( (item, index) => {
-      return <TestCard key={index} 
-        name={item.name} 
-        xstart={item.x} 
-        ystart={item.y}
-      />
-      }) }
+    <div>
+      <div>PageTests</div>
+
+      <div style={{border:"1px solid blue", position:'relative'}}>
+        { params.map( (item, index) => {
+        return <TestCard key={index} 
+          name={item.name} 
+          xstart={item.x} 
+          ystart={item.y}
+        />
+        }) }
+      </div>
     </div>
+    </BaseLayout>
   </>
   )
 }

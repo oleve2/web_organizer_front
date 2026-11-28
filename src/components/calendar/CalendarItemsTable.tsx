@@ -3,23 +3,61 @@ import { FC, useEffect, useState } from "react";
 import { fetchCelendarItemList } from "@/rtkstore/calendarReducer";
 import { CalendarData } from "@/models/models";
 
+// store
+import { useSelector, useDispatch } from "react-redux"; 
+import { AppDispatch, RootState } from "@/rtkstore/store";
+import { actionsCalendRed, calDataEmpty } from "@/rtkstore/calendarReducer";
+
+// components
+import CalendarItemPopupCard from "./CalendarItemPopupCard";
+
+
+// models
+import { CalendarMode } from "@/models/models";
+
+
 interface CalendarItemsTableProps {
   calendarListSearchString: string,
   funcChangeCSSValue: (val: string) => void,
+  calendMode:  CalendarMode,
+  doCloseEditCI: () => void,
 }
 
 
+
+
 const CalendarItemsTable:FC<CalendarItemsTableProps> = (props) => {
+  const dispatch = useDispatch<AppDispatch>();  
+
+  // store
+  const {
+    isCalendarFormActive,
+  } = useSelector( (store: RootState) => ({
+    isCalendarFormActive: store.calendarReducer.isCalendarFormActive,
+  }))
+
   const [data, set_data] =  useState<CalendarData[]>([]);
+
+
+
+  const openCalendItem = (id: number) => {
+    const item = data.filter( (item) => item.id === id)[0]
+    dispatch(actionsCalendRed.set_calendarItem(item)); 
+    dispatch(actionsCalendRed.set_isCalendarFormActive(true));     
+  }
+
+  async function doWork() {
+    let d = await fetchCelendarItemList();
+    set_data(d);
+  }
+
+
   /**/
   useEffect( () => {
-    async function doWork() {
-      let d = await fetchCelendarItemList();
-      set_data(d);
-    }
-
     doWork();
   },[])
+
+
 
   return (
     <div>
@@ -31,6 +69,20 @@ const CalendarItemsTable:FC<CalendarItemsTableProps> = (props) => {
         onChange={(e) => { props.funcChangeCSSValue(e.target.value) }}
       />       
       <br /><br />
+
+      {/* форма календар. ивента */}
+      { 
+      isCalendarFormActive && (props.calendMode === CalendarMode.list)
+      && <CalendarItemPopupCard 
+        isCreateNew={false}
+        header_text="Update CalendarItem"
+        doClose={ () => {
+          props.doCloseEditCI();
+          doWork();
+        }
+      }
+      /> 
+      }
 
       <div>
         {/*JSON.stringify(data)*/}
@@ -61,6 +113,9 @@ const CalendarItemsTable:FC<CalendarItemsTableProps> = (props) => {
                 <td className="tabBody">{item.time_from}</td>
                 <td className="tabBody">{item.time_to}</td>
                 <td className="tabBody">{item.status}</td>
+                <td>
+                  <button className="button-control button-edit" onClick={ () => { openCalendItem(item.id) } }>open {item.id}</button>   
+                </td>
                 </tr>
             }) }
           </tbody>

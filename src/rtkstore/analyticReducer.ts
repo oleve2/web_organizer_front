@@ -91,7 +91,7 @@ export const options: any = {
 export const datesSetupOther = createAsyncThunk(
   'analytic/datesSetup',
   async (obj: {}, thunkAPI) => {
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/analytic_params');
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/analytic_params');
     let data = await resp.json();
     thunkAPI.dispatch( actionsAnalyticRed.setDateFrom(data.date_from) );
     thunkAPI.dispatch( actionsAnalyticRed.setDateTo(data.date_to) );
@@ -102,7 +102,7 @@ export const fetchCommonGraphsStore = createAsyncThunk(
   'analytic/CommonGraph',
   async(obj: RequestRepCommModel, thunkAPI) => {
     thunkAPI.dispatch( actionsAnalyticRed.setflgRepCommonDone(false));
-    let url = process.env.REACT_APP_BASE_URL + `/api/v1/common_graphs/${obj.dateFrom}/${obj.dateTo}`;
+    let url = import.meta.env.VITE_BASE_URL + `/api/v1/common_graphs/${obj.dateFrom}/${obj.dateTo}`;
     //console.log(url);
     let resp = await fetch(url); //, {method: 'GET'}
     let dataJson: RepCommonModel[] = await resp.json();
@@ -131,7 +131,7 @@ export const fetchIndividualgraphsStore = createAsyncThunk(
   'analytic/IndividualGraphs',
   async (obj: RequestRepCommModel, thunkAPI) => {
     thunkAPI.dispatch( actionsAnalyticRed.setflgIndivGraphDone(false));
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + `/api/v1/individual_graphs/${obj.dateFrom}/${obj.dateTo}`, {method: 'GET'});
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + `/api/v1/individual_graphs/${obj.dateFrom}/${obj.dateTo}`, {method: 'GET'});
     let dataJson: RepIndivGraphsModel = await resp.json();
     //console.log('activ4 data = ', dataJson);
     //

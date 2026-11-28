@@ -9,6 +9,7 @@
 .base-card-single__textarea {
   width: 80%;
   height: 400px;
+  width: 600px;
   font-size: 14px;
 }
 

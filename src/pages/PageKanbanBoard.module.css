@@ -1,0 +1,23 @@
+
+.kb_layout {
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.divEdit_wrapper {
+    border: 1px solid black;
+    height: 200px;
+}
+
+
+
+
+
+
+
+
+
+
+
+

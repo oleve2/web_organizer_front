@@ -1,4 +1,4 @@
-import Navigation from "../layout/Navigation"
+
 import { FC, useState, useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -7,6 +7,9 @@ import { useSelector } from "react-redux";
 
 // styles
 import './baseCardNew.css';
+
+// components
+import BaseLayout from '@/components/layout/BaseLayout';
 
 // store
 import { AppDispatch, RootState} from '@/rtkstore/store';
@@ -49,7 +52,7 @@ const BaseCardNew:FC<BaseCardNewProps> = (props) => {
     }
     //console.log('saving post', dataObj);
 
-    let resp = await fetch(process.env.REACT_APP_BASE_URL + '/api/v1/postNew', {
+    let resp = await fetch(import.meta.env.VITE_BASE_URL + '/api/v1/postNew', {
       method: 'POST',
       body: JSON.stringify(dataObj),
     })
@@ -71,9 +74,9 @@ const BaseCardNew:FC<BaseCardNewProps> = (props) => {
   //
   return (
     <>
-    <Navigation/>
-    <hr/>     
+    <BaseLayout>
 
+    <div>
     <div className="carditem_wrapper"> 
       <label>Part:</label>
       <input value={frmPart}   onChange={(e) => { setFrmPart(e.target.value) }}/> 
@@ -104,7 +107,8 @@ const BaseCardNew:FC<BaseCardNewProps> = (props) => {
     <br/>
     <br/>
     <button onClick={handleSaveNewPost}>Save New Post</button>
-
+    </div>
+    </BaseLayout>
     </>
   )
 }
